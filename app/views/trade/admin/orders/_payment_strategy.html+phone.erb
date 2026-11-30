@@ -1,7 +1,8 @@
 <div
-  data-controller="modal"
-  data-weui-dialog-id-value="payment_strategy_dialog"
-  data-action="click->dialog#toggle"
+  data-controller="dispatch"
+  data-dispatch-modal-outlet="#payment_strategy_dialog"
+  data-dispatch-click-value="show"
+  data-action="click->dispatch#doClick"
   class="button mb-3 justify-content-space-between"
 >
   <span class="text-grey">付款方式</span>
@@ -15,29 +16,36 @@
   </div>
 </div>
 
-<div data-controller="weui-dialog" id="payment_strategy_dialog" class="weui-dialog__wrap">
-  <div class="weui-mask" data-action="click->weui-dialog#close"></div>
-  <div class="weui-half-screen-dialog" data-weui-dialog-target="dialog">
-    <div class="weui-half-screen-dialog__hd">
-      <div class="weui-half-screen-dialog__hd__side"></div>
-      <div class="weui-half-screen-dialog__hd__main">
-        <div class="weui-half-screen-dialog__title">付款方式</div>
-      </div>
-      <div class="weui-half-screen-dialog__hd__side">
-        <button class="weui-icon-btn" data-action="weui-dialog#close">
-          <i class="weui-icon-close-thin"></i>
-        </button>
-      </div>
-    </div>
-    <div class="weui-half-screen-dialog__bd">
-      <div class="weui-cells weui-cells_radio">
+<div
+  data-controller="modal"
+  id="payment_strategy_dialog"
+  class="modal is-mobile is-mobile-bottom"
+>
+  <div data-action="click->modal#close" class="modal-background has-animate-fade-in"></div>
+  <div class="modal-card has-animate-slide-up">
+    <header class="modal-card-head as-bar">
+      <button type="button" data-action="modal#close" class="button is-borderless left">
+        <%= svg_tag 'xmark' %>
+      </button>
+      <p class="bar-title">付款方式</p>
+      <span class="right"></span>
+    </header>
+    <div class="modal-card-body">
       <% @payment_strategies.each do |payment_strategy| %>
-        <%= form.radio_button :payment_strategy_id, payment_strategy.id, label: payment_strategy.name, label_position: 'before', origin: { label: 'weui-cell__bd' }, form: 'new_order' %>
+        <%=
+          form.radio_button(
+            :payment_strategy_id,
+            payment_strategy.id,
+            label: payment_strategy.name,
+            label_position: 'before',
+            origin: { label: 'weui-cell__bd' },
+            form: 'new_order'
+          )
+        %>
       <% end %>
-      </div>
     </div>
-    <div class="weui-half-screen-dialog__ft">
-      <%= button_tag '确认', class: 'weui-btn weui-btn_primary', form: 'new_order' %>
+    <div class="modal-card-foot">
+      <%= button_tag '确认', class: 'button', form: 'new_order' %>
     </div>
   </div>
 </div>
