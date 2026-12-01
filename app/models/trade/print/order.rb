@@ -48,7 +48,7 @@ module Trade
     def to_esc(pr, aim: 'receipt')
       case aim
       when 'receipt'
-        pr.text_big_center organ.name
+        pr.text_big organ.name, align: 'center'
         pr.dash
         pr.text "#{self.class.human_attribute_name(:serial_str)}：#{serial_str}" if serial_str.present?
         pr.text "桌号：#{desk.name}" if desk
@@ -66,7 +66,7 @@ module Trade
         pr.text "#{self.class.human_attribute_name(:amount)}：#{amount.to_money.to_s}"
         pr.text "#{self.class.human_attribute_name(:payment_status)}：#{payment_status_i18n}"
         pr.break_line
-        pr.qrcode_center(qrcode_show_url)
+        pr.qrcode(qrcode_show_url, align: 'center')
         organ.print_note.to_s.split("\n").each do |note|
           pr.text note
         end
@@ -74,8 +74,8 @@ module Trade
         pr.text "备注：#{note}" if note.present?
       when 'dine_prepare'  # 后厨分单
         items.where(dispatch: ['dine', 'fetch']).each do |item|
-          pr.text_center '厨房备菜分单'
-          pr.text_big_center item.desk.name if item.desk
+          pr.text '厨房备菜分单', align: 'center'
+          pr.text_big item.desk.name, align: 'center' if item.desk
           pr.dash
           pr.table_big(headers: { '品名' => 24, '数量' => 12 }, cols: [[item.good_name, item.number.to_human]])
           pr.dash
@@ -83,8 +83,8 @@ module Trade
           pr.break_line
         end
       when 'delivery_prepare'
-        pr.text_big_center organ.name
-        pr.text_center '【外卖单】'
+        pr.text_big organ.name, align: 'center'
+        pr.text '【外卖单】', align: 'center'
         pr.text "由【#{organ.provider.name}】配送" if organ.provider
         pr.text "订单编号：#{serial_long_str}"
         pr.dash
@@ -99,10 +99,10 @@ module Trade
         pr.table_big(headers: { '品名' => 24, '数量' => 12 }, cols: cols)
         pr.dash
         pr.text "#{self.class.human_attribute_name(:created_at)}：#{created_at.to_fs(:wechat)}"
-        pr.qrcode_center(qrcode_show_url)
+        pr.qrcode(qrcode_show_url, align: 'center')
       when 'address'
         pr.bar(y: 0, height: 20)
-        pr.qrcode_right(qrcode_show_url, y: 30, cell_width: 5)
+        pr.qrcode(qrcode_show_url, y: 30, cell_width: 5, align: 'right')
         pr.text(serial_str, font: 'TSS32.BF2', x: 10, y:30)
         pr.bar(height: 3, width: 250)
         items.limit(3).each do |item|

@@ -25,7 +25,7 @@ module Trade
     end
 
     def to_esc(pr)
-      pr.text_big_center "#{organ.name}"
+      pr.text_big "#{organ.name}", align: 'center'
       pr.break_line
       pr.text '已下单：'
       pr.dash
