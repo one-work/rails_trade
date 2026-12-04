@@ -131,8 +131,7 @@ Rails.app.routes.draw do
         post :payment_confirm
         post :package
         post :micro
-        get :print_data
-        post :print
+        post :pdf
         get :payment_orders
         get :payment_new
         get :purchase

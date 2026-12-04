@@ -2,7 +2,7 @@ module Trade
   class Admin::OrdersController < Admin::BaseController
     before_action :set_order, only: [
       :show, :edit, :update, :destroy, :actions,
-      :refund, :payment_types, :payment_pending, :payment_confirm, :payment_orders, :print_data, :print, :purchase, :package, :micro,
+      :refund, :payment_types, :payment_pending, :payment_confirm, :payment_orders, :pdf, :purchase, :package, :micro,
       :adjust_edit, :adjust_update, :desk_edit, :desk_update, :contact_edit
     ]
     before_action :set_new_order, only: [:new, :new_simple, :create]
@@ -11,8 +11,6 @@ module Trade
     before_action :set_payment_strategies, only: [:unpaid, :new, :create]
     before_action :state_skip_back, only: [:cart]
     before_action :set_filter_columns, only: [:index, :unpaid]
-    skip_before_action :require_user, only: [:print_data] if whether_filter :require_user
-    skip_before_action :require_role, only: [:print_data] if whether_filter :require_role
 
     def index
       q_params = search_params
@@ -155,14 +153,8 @@ module Trade
       end
     end
 
-    def print_data
-      esc = BaseEsc.new
-      @order.to_esc(esc)
-      render json: esc.render
-    end
-
-    def print
-      @order.print
+    def pdf
+      send_data @order.to_pdf.render, type: 'application/pdf', disposition: 'inline'
     end
 
     def adjust_edit
