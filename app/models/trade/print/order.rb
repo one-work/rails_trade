@@ -120,6 +120,19 @@ module Trade
       end
     end
 
+    def pdf_content(pdf)
+      pdf.text amount.to_s, size: 12
+      pdf.text address.content if address
+      pdf.text uuid
+      pdf.bounding_box([pdf.bounds.right - 60, pdf.bounds.top], width: 60, height: 60) do
+        pdf.image StringIO.new(qrcode_enter_png.to_blob), fit: [60, 60], position: :right, vposition: :top
+      end
+    end
+
+    def qrcode_enter_png
+      QrcodeUtil.code_png(qrcode_show_url, border_modules: 0, fill: 'pink')
+    end
+
   end
 end
 

@@ -154,7 +154,10 @@ module Trade
     end
 
     def pdf
-      send_data @order.to_pdf.render, type: 'application/pdf', disposition: 'inline'
+      pdf = BasePdf.new(width: 78.mm, height: 40.mm)
+      @order.pdf_content(pdf)
+
+      send_data pdf.render, type: 'application/pdf', disposition: 'inline'
     end
 
     def adjust_edit
