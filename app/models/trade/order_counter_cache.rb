@@ -4,7 +4,11 @@ module Trade
 
     attribute :state, :json
     attribute :payment_status, :string
-    attribute :agent_id, :uuid, index: true
+    if ['PostgreSQL', 'PostGIS'].include?(connection.adapter_name)
+      attribute :agent_id, :uuid, index: true
+    else
+      attribute :agent_id, :integer, index: true
+    end
 
     belongs_to :organ, class_name: 'Org::Organ', optional: true
 
